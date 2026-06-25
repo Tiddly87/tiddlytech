@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiddlyTech — Web &amp; mobile apps, built to ship</title>
+<meta name="description" content="TiddlyTech is a small, independent web & app studio taking startups, small businesses and agencies from idea to a live, production-grade product — design, build and launch, end to end.">
+<meta name="author" content="Kevin McShane">
+<meta name="theme-color" content="#0a130f">
+<link rel="canonical" href="https://tiddlytech.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TiddlyTech">
+<meta property="og:title" content="TiddlyTech — Web & mobile apps, built to ship">
+<meta property="og:description" content="A small, independent web & app studio taking startups, small businesses and agencies from idea to a live, production-grade product.">
+<meta property="og:url" content="https://tiddlytech.com/">
+<meta property="og:image" content="https://tiddlytech.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TiddlyTech — Web & mobile apps, built to ship">
+<meta name="twitter:description" content="A small, independent web & app studio. Design, build and launch, end to end.">
+<meta name="twitter:image" content="https://tiddlytech.com/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root { --accent: #2dd4a7; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #0a130f;
+    color: #e7efeb;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { display: block; }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+  ::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); color: #fff; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ---- layout shell ---- */
+  .page { position: relative; min-height: 100vh; overflow-x: hidden; }
+  .glow { position: absolute; pointer-events: none; z-index: 0; }
+  .glow-1 { top: -220px; right: -120px; width: 640px; height: 640px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%); filter: blur(36px); }
+  .glow-2 { top: 420px; left: -220px; width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(22,86,74,0.28), transparent 70%); filter: blur(40px); }
+  .content { position: relative; z-index: 1; }
+
+  /* ---- nav ---- */
+  .nav { position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(10,19,15,0.7); border-bottom: 1px solid rgba(140,170,158,0.1); }
+  .nav-inner { max-width: 1180px; margin: 0 auto; padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 21px; letter-spacing: -0.02em; display: flex; align-items: center; }
+  .brand .t1 { color: #e7efeb; }
+  .brand .t2 { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-link { text-decoration: none; font-size: 15px; color: #aebfb6; letter-spacing: -0.01em; transition: color .2s ease; }
+  .nav-link:hover { color: #fff; }
+  .nav-cta { text-decoration: none; background: var(--accent); color: #06140f; padding: 10px 18px;
+    border-radius: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
+    transition: transform .2s ease, filter .2s ease; }
+  .nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  /* ---- buttons ---- */
+  .cta { display: inline-flex; align-items: center; text-decoration: none; border-radius: 12px;
+    font-weight: 600; transition: transform .2s ease, filter .2s ease, border-color .2s ease; }
+  .cta-primary { background: var(--accent); color: #06140f; padding: 14px 26px; font-size: 16px; letter-spacing: -0.01em; }
+  .cta-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .cta-ghost { color: #e7efeb; padding: 14px 24px; font-weight: 500; font-size: 16px; border: 1px solid rgba(140,170,158,0.22); }
+  .cta-ghost:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-2px); }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); }
+
+  /* ---- hero ---- */
+  .hero { max-width: 1180px; margin: 0 auto; padding: 96px 32px 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; }
+  .hero .eyebrow { display: block; margin-bottom: 22px; }
+  .hero h1 { font-weight: 700; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; }
+  .hero h1 .l1 { color: #f1f7f4; }
+  .hero h1 .l2 { color: var(--accent); }
+  .hero p { font-size: 19px; line-height: 1.6; color: #9fb3aa; max-width: 520px; margin: 0 0 32px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 26px; margin-top: 40px; flex-wrap: wrap; font-size: 14px; color: #7d9389; }
+  .sep { color: #3a4a44; }
+
+  /* ---- hero terminal ---- */
+  .terminal { animation: floaty 6s ease-in-out infinite; background: #0c1814;
+    border: 1px solid rgba(140,170,158,0.16); border-radius: 16px;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6); overflow: hidden; }
+  .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 13px 16px;
+    border-bottom: 1px solid rgba(140,170,158,0.12); background: rgba(255,255,255,0.015); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #3a4a44; display: inline-block; }
+  .terminal-bar .label { margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6f857b; }
+  .terminal-body { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 2; color: #b6c7be; }
+  .terminal-body .ac { color: var(--accent); }
+  .terminal-body .mut { color: #6f857b; }
+
+  /* ---- sections ---- */
+  .section { max-width: 1180px; margin: 0 auto; }
+  #services { padding: 64px 32px; }
+  #work { padding: 64px 32px 40px; }
+  #contact { padding: 80px 32px 100px; }
+  .section-head { margin-bottom: 48px; }
+  .section-head.tight { margin-bottom: 44px; }
+  .section-head .eyebrow { display: block; margin-bottom: 14px; }
+  .section-head h2 { font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); letter-spacing: -0.025em;
+    margin: 0; max-width: 680px; line-height: 1.08; }
+
+  /* ---- services ---- */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .service-card { position: relative; padding: 28px; border: 1px solid rgba(140,170,158,0.12); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.018), transparent);
+    transition: border-color .25s ease, transform .25s ease; }
+  .service-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-4px); }
+  .service-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); margin-bottom: 18px; }
+  .service-card h3 { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; margin: 0 0 10px; color: #f1f7f4; }
+  .service-card p { font-size: 15px; line-height: 1.6; color: #90a69c; margin: 0; }
+
+  /* ---- work ---- */
+  .work-list { display: flex; flex-direction: column; gap: 24px; }
+  .work-card { border: 1px solid rgba(140,170,158,0.13); border-radius: 22px; overflow: hidden;
+    background: #0c1814; transition: border-color .25s ease; }
+  .work-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .work-media { padding: 40px; display: flex; align-items: center; justify-content: center;
+    border-right: 1px solid rgba(140,170,158,0.1);
+    background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%); }
+  .work-card.rev .work-media { order: 2; border-right: none; border-left: 1px solid rgba(140,170,158,0.1);
+    background: radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%); }
+  .work-card.rev .work-body { order: 1; }
+  .browser { width: 100%; max-width: 420px; border: 1px solid rgba(140,170,158,0.16); border-radius: 12px;
+    overflow: hidden; background: #0a1511; box-shadow: 0 22px 55px -28px rgba(0,0,0,0.7); }
+  .browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px;
+    border-bottom: 1px solid rgba(140,170,158,0.12); background: rgba(255,255,255,0.02); }
+  .dot-sm { width: 9px; height: 9px; border-radius: 50%; background: #3a4a44; display: inline-block; }
+  .browser-url { margin-left: 8px; flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: #6f857b; background: rgba(255,255,255,0.03); border-radius: 5px; padding: 3px 8px; }
+  .shot { width: 100%; height: 252px; object-fit: cover; object-position: top center; background: #0a1511; }
+  .work-body { padding: 40px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9fb3aa;
+    border: 1px solid rgba(140,170,158,0.18); padding: 4px 10px; border-radius: 999px; }
+  .work-body h3 { font-weight: 700; font-size: 28px; letter-spacing: -0.02em; margin: 0 0 12px; color: #f1f7f4; }
+  .work-body p { font-size: 16px; line-height: 1.62; color: #9fb3aa; margin: 0 0 22px; }
+  .tech { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; font-size: 13px; color: #7d9389; }
+  .work-link { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 6px; transition: gap .2s ease; }
+  .work-link:hover { gap: 12px; }
+
+  /* ---- contact ---- */
+  .contact-card { position: relative; overflow: hidden; border-radius: 24px; padding: 72px 48px; text-align: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    background: linear-gradient(135deg, #0d1b16, #0a1511); }
+  .contact-glow { position: absolute; bottom: -160px; left: 50%; transform: translateX(-50%);
+    width: 520px; height: 320px; filter: blur(40px); pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+  .contact-inner { position: relative; }
+  .contact-card h2 { font-weight: 700; font-size: clamp(34px, 4.6vw, 54px); letter-spacing: -0.03em;
+    margin: 0 0 18px; color: #f4faf7; line-height: 1.05; }
+  .contact-card p { font-size: 18px; line-height: 1.6; color: #9fb3aa; max-width: 520px; margin: 0 auto 32px; }
+  .contact-cta { display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    background: var(--accent); color: #06140f; padding: 16px 30px; border-radius: 13px; font-weight: 600; font-size: 17px;
+    transition: transform .2s ease, filter .2s ease; }
+  .contact-cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+  /* ---- footer ---- */
+  .footer { border-top: 1px solid rgba(140,170,158,0.1); }
+  .footer-inner { max-width: 1180px; margin: 0 auto; padding: 40px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .footer-tag { font-size: 14px; color: #6f857b; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; }
+  .footer-links a { text-decoration: none; color: #9fb3aa; transition: color .2s ease; }
+  .footer-links a:hover { color: #fff; }
+  .footer-links a.email { color: var(--accent); }
+  .footer-copy { max-width: 1180px; margin: 0 auto; padding: 0 32px 32px; font-size: 13px; color: #5a6b64; }
+
+  /* ---- reveal-on-scroll ---- */
+  [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .terminal { animation: none; }
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 980px) {
+    .hero { padding: 80px 28px 56px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-media, .work-card.rev .work-media { order: 0; border-right: none; border-left: none;
+      border-bottom: 1px solid rgba(140,170,158,0.1); }
+    .work-body, .work-card.rev .work-body { order: 0; }
+  }
+  @media (max-width: 640px) {
+    .nav-inner { padding: 14px 20px; }
+    .nav-link { display: none; }
+    .hero { padding: 60px 20px 44px; }
+    #services, #work { padding: 48px 20px; }
+    #contact { padding: 56px 20px 76px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 24px; }
+    .work-media { padding: 26px; }
+    .work-body { padding: 28px 24px; }
+    .contact-card { padding: 48px 24px; }
+    .footer-inner { padding: 32px 20px; }
+    .footer-copy { padding: 0 20px 28px; }
+  }
+</style>
+</head>
+<body>
+<noscript><style>[data-reveal]{opacity:1;transform:none;}</style></noscript>
+
+<div class="page" id="top">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="content">
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand"><span class="t1">Tiddly</span><span class="t2">Tech</span></a>
+        <div class="nav-links">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="mailto:kevin@tiddlytech.com?subject=Project%20enquiry" class="nav-cta">Start a project</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Freelance web &amp; app studio</span>
+          <h1>
+            <span class="l1">Web &amp; mobile apps,</span><br>
+            <span class="l2">built to ship.</span>
+          </h1>
+          <p>TiddlyTech is a small, independent studio. I take startups, small businesses and agencies from idea to a live, production-grade product — design, build and launch, end to end.</p>
+          <div class="hero-actions">
+            <a href="mailto:kevin@tiddlytech.com?subject=Project%20enquiry" class="cta cta-primary">Start a project</a>
+            <a href="#work" class="cta cta-ghost">See the work →</a>
+          </div>
+          <div class="hero-meta">
+            <span>End-to-end delivery</span>
+            <span class="sep">·</span>
+            <span>Design, build &amp; launch</span>
+          </div>
+        </div>
+        <div>
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="label">tiddlytech — deploy</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="ac">$</span> npm run ship</div>
+              <div><span class="ac">✓</span> build&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="mut">2.4s</span></div>
+              <div><span class="ac">✓</span> tests&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="mut">18 passed</span></div>
+              <div><span class="ac">✓</span> deploy&nbsp;&nbsp;&nbsp;&nbsp;<span class="mut">live</span></div>
+              <div class="mut">→ gaabuilder.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="services" class="section">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What I do</span>
+        <h2>One studio for the whole build — from first sketch to launch day.</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-reveal>
+          <div class="service-num">01</div>
+          <h3>Web Apps</h3>
+          <p>Full-stack web apps — dashboards, tools and platforms built to handle real data and real users.</p>
+        </div>
+        <div class="service-card" data-reveal>
+          <div class="service-num">02</div>
+          <h3>Mobile Apps</h3>
+          <p>Cross-platform iOS and Android apps that feel native and ship from a single codebase.</p>
+        </div>
+        <div class="service-card" data-reveal>
+          <div class="service-num">03</div>
+          <h3>Landing Pages</h3>
+          <p>Fast, sharp marketing sites and landing pages engineered to load quick and convert.</p>
+        </div>
+        <div class="service-card" data-reveal>
+          <div class="service-num">04</div>
+          <h3>E-Commerce</h3>
+          <p>Storefronts and checkout flows wired to real payments, inventory and fulfilment.</p>
+        </div>
+        <div class="service-card" data-reveal>
+          <div class="service-num">05</div>
+          <h3>API &amp; Backend</h3>
+          <p>APIs, databases and infrastructure designed to scale cleanly without the drama.</p>
+        </div>
+        <div class="service-card" data-reveal>
+          <div class="service-num">06</div>
+          <h3>UI / UX Design</h3>
+          <p>Product and interface design — from wireframe to a build you would be proud to launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head tight" data-reveal>
+        <span class="eyebrow">Selected work</span>
+        <h2>Real products, live and in production.</h2>
+      </div>
+
+      <div class="work-list">
+
+        <article class="work-card" data-reveal>
+          <div class="work-grid">
+            <div class="work-media">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span>
+                  <span class="browser-url">gaabuilder.com</span>
+                </div>
+                <img class="shot" src="/assets/gaabuilder.webp" alt="GAA Builder — AI-powered websites for GAA clubs" width="420" height="252" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="tags">
+                <span class="tag">WEB APP</span>
+                <span class="tag">AI</span>
+                <span class="tag">LIVE SCORING</span>
+              </div>
+              <h3>GAA Builder</h3>
+              <p>AI-powered websites for GAA clubs. Fixtures and results sync straight from the county board, volunteers score live from the sideline, and match reports draft themselves from the timeline — the whole season online, run by one person.</p>
+              <div class="tech">
+                <span>Next.js</span><span class="sep">·</span><span>Real-time scoring</span><span class="sep">·</span><span>AI reports</span><span class="sep">·</span><span>County-board sync</span>
+              </div>
+              <a href="https://www.gaabuilder.com/" target="_blank" rel="noopener" class="work-link">gaabuilder.com →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card rev" data-reveal>
+          <div class="work-grid">
+            <div class="work-media">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span>
+                  <span class="browser-url">wcpool.tiddlytech.com</span>
+                </div>
+                <img class="shot" src="/assets/wcpool.webp" alt="World Cup Pool 26 — a private survivor pool for the 2026 World Cup" width="420" height="252" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="tags">
+                <span class="tag">WEB APP</span>
+                <span class="tag">REAL-TIME</span>
+                <span class="tag">SIMULATION</span>
+              </div>
+              <h3>World Cup Pool 26</h3>
+              <p>A private survivor pool for the 2026 World Cup. Live standings, a head-to-head odds-jackpot mini-league, full schedule and calendar — with title odds recomputed by a live Monte-Carlo simulation as every match plays out.</p>
+              <div class="tech">
+                <span>Next.js</span><span class="sep">·</span><span>Monte-Carlo engine</span><span class="sep">·</span><span>Live data</span><span class="sep">·</span><span>Stateless</span>
+              </div>
+              <a href="https://wcpool.tiddlytech.com/" target="_blank" rel="noopener" class="work-link">wcpool.tiddlytech.com →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-reveal>
+          <div class="work-grid">
+            <div class="work-media">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="dot-sm"></span><span class="dot-sm"></span><span class="dot-sm"></span>
+                  <span class="browser-url">aoe.tiddlytech.com</span>
+                </div>
+                <img class="shot" src="/assets/aoe.webp" alt="AoE II Assistant — a strategy companion for Age of Empires II" width="420" height="252" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="tags">
+                <span class="tag">WEB APP</span>
+                <span class="tag">GAME TOOL</span>
+                <span class="tag">REAL-TIME</span>
+              </div>
+              <h3>AoE II Assistant</h3>
+              <p>A strategy companion for Age of Empires II. Build orders, civilisation matchups, unit counters and timing benchmarks — everything a ranked player wants on a second screen, organised and instant.</p>
+              <div class="tech">
+                <span>Web app</span><span class="sep">·</span><span>Build-order engine</span><span class="sep">·</span><span>Matchup data</span><span class="sep">·</span><span>PWA</span>
+              </div>
+              <a href="https://aoe.tiddlytech.com/" target="_blank" rel="noopener" class="work-link">aoe.tiddlytech.com →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-card" data-reveal>
+        <div class="contact-glow"></div>
+        <div class="contact-inner">
+          <span class="eyebrow">Let's build</span>
+          <h2>Got something you want made?</h2>
+          <p>Tell me what you're building. I'll come back within a day with how I'd approach it, a timeline and a price — no obligation.</p>
+          <a href="mailto:kevin@tiddlytech.com?subject=Project%20enquiry" class="contact-cta">kevin@tiddlytech.com →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><span class="t1" style="color:#e7efeb;">Tiddly</span><span class="t2" style="color:var(--accent);">Tech</span></div>
+          <div class="footer-tag">Independent web &amp; app studio · Ireland</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.gaabuilder.com/" target="_blank" rel="noopener">GAA Builder</a>
+          <a href="https://wcpool.tiddlytech.com/" target="_blank" rel="noopener">World Cup Pool</a>
+          <a href="https://aoe.tiddlytech.com/" target="_blank" rel="noopener">AoE Assistant</a>
+          <a href="mailto:kevin@tiddlytech.com?subject=Project%20enquiry" class="email">Email</a>
+        </div>
+      </div>
+      <div class="footer-copy">© <span id="year">2026</span> TiddlyTech. All rights reserved.</div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal-on-scroll (mirrors the design prototype's IntersectionObserver behaviour)
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!els.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var show = function (el) { el.classList.add('in'); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(show);
+    }
+    // Fail-safe: nothing stays invisible regardless of observer behaviour.
+    setTimeout(function () { els.forEach(show); }, 1600);
+  })();
+</script>
+</body>
+</html>
